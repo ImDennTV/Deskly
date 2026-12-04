@@ -9,7 +9,7 @@ import { importBookmarks, openSmartImport } from './importer.js';
 import { ENGINES, ENGINE_IDS } from './engines.js';
 import { previewPicker } from './previews.js';
 import { resetIcons } from '../core/favicons.js';
-import { checkForUpdate } from '../core/updates.js';
+import { checkForUpdate, installedFromStore } from '../core/updates.js';
 import { THEME_PRESETS, CUSTOM_PREFIX, PRESET_PREFIX, MAX_CUSTOM_THEMES, findCustomTheme, findPreset, findThemeColors, newTheme, sanitizeCustomThemes } from '../core/themes.js';
 
 let themeFilter = 'all';
@@ -296,6 +296,7 @@ export function openSettings() {
 
   // Interruttore + stato: se c'è una versione nuova mostra «Scarica» e «Novità».
   const updatesGroup = (s) => {
+    if (installedFromStore) return null;
     const status = h('div', { class: 'upd' });
     const show = (info, checked) => {
       if (info) {

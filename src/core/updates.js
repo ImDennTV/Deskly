@@ -27,6 +27,10 @@ async function fromStore() {
   }
 }
 
+// true quando l'estensione è installata dallo store: la sezione «Aggiornamenti» sparisce dalle impostazioni.
+export let installedFromStore = false;
+fromStore().then((v) => { installedFromStore = v; });
+
 async function fetchLatest() {
   if (!isExt) {
     // Anteprima locale: niente rete, si simula con localStorage 'deskly-fake-update' = "1.9.0".
