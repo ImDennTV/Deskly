@@ -5,7 +5,7 @@ Risolve due limiti di Chrome: i 10 collegamenti della nuova scheda e i gruppi di
 
 ## Installazione (cartella non pacchettizzata)
 
-1. Scarica l'ultimo zip da [Releases](https://github.com/ImDennTV/Deskly/releases/latest) ed estrailo in una cartella fissa.
+1. Estrai lo zip (o usa la cartella `deskly`).
 2. Apri `chrome://extensions` e attiva **Modalità sviluppatore** (in alto a destra).
 3. Clicca **Carica estensione non pacchettizzata** e scegli la cartella che contiene `manifest.json`.
 4. Si apre la nuova scheda di Deskly con la configurazione iniziale: scegli un kit di partenza o parti da zero.
@@ -54,6 +54,8 @@ Il piede di pagina di Chrome («Personalizza Chrome») non si può togliere da u
 - **Esporta / Importa** (Impostazioni → Dati): un file JSON con tutte le cartelle. È il modo più semplice per mandare la tua configurazione a un collega, che la importa dopo aver installato Deskly.
 - I dati restano sul tuo computer in `chrome.storage.local`. Le uniche richieste in rete sono tre, tutte spegnibili: i suggerimenti web di Google mentre scrivi nella barra (Impostazioni → Comportamento; viene inviato solo il testo digitato), le icone ad alta qualità dei siti (servizio favicon di Google: viene inviato solo il dominio del sito; si spegne in Impostazioni → Comportamento, e Chrome usa le sue icone locali) e il controllo degli aggiornamenti su GitHub (Impostazioni → Dati → Aggiornamenti; non viene inviato nulla).
 
+Dettagli completi nell'[informativa sulla privacy](PRIVACY.md).
+
 ## Permessi
 
 | Permesso | Perché |
@@ -94,7 +96,3 @@ node tools/check-icons.mjs      # controlla che le icone usate esistano
 ```
 
 In anteprima web le icone dei siti arrivano da un servizio esterno; nell'estensione vera le legge dalla cache di Chrome (`_favicon`), senza contattare nessuno.
-
-## Licenza
-
-[MIT](LICENSE).
