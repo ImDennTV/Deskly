@@ -150,8 +150,8 @@ export const extVersion = () => (isExt ? chrome.runtime.getManifest().version : 
 // Fuori dall'estensione (anteprima su localhost) restituiscono dati finti, così l'interfaccia si può provare.
 
 const DEV_HISTORY = [
-  ['Enjoying Studio', 'https://panel.enjoyingteam.it/terminal', 48],
-  ['Enjoying Studio - Dashboard', 'https://panel.enjoyingteam.it/dashboard', 31],
+  ['Pannello - Terminal', 'https://panel.example.com/terminal', 48],
+  ['Pannello - Dashboard', 'https://panel.example.com/dashboard', 31],
   ['GitHub', 'https://github.com/', 90],
   ['Claude', 'https://claude.ai/new', 120],
   ['YouTube', 'https://www.youtube.com/', 210],

@@ -4,7 +4,7 @@ import { norm } from './search.js';
 import { hostOf } from './model.js';
 
 // Suggerimenti di siti: unisce cronologia, siti più visitati, schede aperte e catalogo, come fa la barra di Chrome.
-// Serve all'editor dei link ("terminal" -> panel.enjoyingteam.it/terminal) e alla ricerca.
+// Serve all'editor dei link ("terminal" -> panel.example.com/terminal) e alla ricerca.
 
 const SKIP_HOST = /^(localhost|127\.|192\.168\.|10\.|accounts\.google\.|www\.google\.[a-z.]+$|google\.[a-z.]+$)/i;
 const SKIP_URL = /^(chrome|chrome-extension|edge|about|devtools|view-source|file|blob|data):/i;

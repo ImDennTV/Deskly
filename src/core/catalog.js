@@ -34,7 +34,6 @@ const SITES = [
   ['notion.so', 'Notion', 'work'], ['slack.com', 'Slack', 'work'], ['trello.com', 'Trello', 'work'], ['linear.app', 'Linear', 'work'],
   ['asana.com', 'Asana', 'work'], ['airtable.com', 'Airtable', 'work'], ['figma.com', 'Figma', 'work'], ['canva.com', 'Canva', 'work'],
   ['zoom.us', 'Zoom', 'work'], ['linkedin.com', 'LinkedIn', 'work'], ['atlassian.net', 'Jira', 'work'],
-  ['panel.enjoyingteam.it', 'Enjoying Studio', 'work'],
   ['mail.google.com', 'Gmail', 'google'], ['drive.google.com', 'Drive', 'google'], ['docs.google.com', 'Documenti Google', 'google'],
   ['calendar.google.com', 'Calendar', 'google'], ['meet.google.com', 'Meet', 'google'], ['photos.google.com', 'Foto', 'google'],
   ['maps.google.com', 'Maps', 'google'], ['translate.google.com', 'Traduttore', 'google'], ['outlook.live.com', 'Outlook', 'google'],

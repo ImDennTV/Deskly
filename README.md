@@ -73,7 +73,7 @@ Dettagli completi nell'[informativa sulla privacy](PRIVACY.md).
 | host `api.github.com` | sapere se esiste una versione più recente (solo lettura, nessun dato inviato) |
 | `bookmarks` (opzionale) | solo se importi i preferiti; viene chiesto in quel momento |
 
-## Distribuzione ristretta
+## Distribuzione
 
 - **Ora**: le versioni sono nelle [Releases](https://github.com/ImDennTV/Deskly/releases) di GitHub. Deskly controlla da solo se ce n'è una nuova (un puntino sull'ingranaggio e un avviso in Impostazioni → Dati) e propone il download.
 - **Aggiornare su Windows con un comando**: scarica l'ultima release, aggiorna la cartella e apre `chrome://extensions`; resta solo «Ricarica» (Chrome non permette installazioni silenziose fuori dal Web Store).
@@ -83,7 +83,7 @@ Dettagli completi nell'[informativa sulla privacy](PRIVACY.md).
   ```
 
   La cartella è `D:\Deskly\deskly` se esiste, altrimenti `%LOCALAPPDATA%\Deskly\extension`; si può scegliere con `-Path`.
-- **Più avanti**: Chrome Web Store con visibilità **Privata** (solo account Google indicati) o **Non in elenco** (solo chi ha il link). Così si installa con un clic e si aggiorna da solo.
+- **Chrome Web Store**: in arrivo come estensione pubblica. Si installa con un clic e si aggiorna da sola (la versione dello store non controlla GitHub).
 
 ## Sviluppo
 
