@@ -3,7 +3,13 @@
 Estensione Chrome (Manifest V3) per organizzare siti e link in cartelle con nome, icona e colore.
 Risolve due limiti di Chrome: i 10 collegamenti della nuova scheda e i gruppi di schede che spariscono quando si chiudono.
 
-## Installazione (cartella non pacchettizzata)
+**[Installa da Chrome Web Store](https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg)** — un clic, si aggiorna da sola.
+
+## Installazione dal Chrome Web Store (consigliata)
+
+Apri la [pagina di Deskly sul Chrome Web Store](https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg) e clicca **Aggiungi a Chrome**.
+
+## Installazione manuale (cartella non pacchettizzata)
 
 1. Estrai lo zip (o usa la cartella `deskly`).
 2. Apri `chrome://extensions` e attiva **Modalità sviluppatore** (in alto a destra).
@@ -75,7 +81,7 @@ Dettagli completi nell'[informativa sulla privacy](PRIVACY.md).
 
 ## Distribuzione
 
-- **Ora**: le versioni sono nelle [Releases](https://github.com/ImDennTV/Deskly/releases) di GitHub. Deskly controlla da solo se ce n'è una nuova (un puntino sull'ingranaggio e un avviso in Impostazioni → Dati) e propone il download.
+- **GitHub**: le versioni sono anche nelle [Releases](https://github.com/ImDennTV/Deskly/releases) di GitHub. Deskly controlla da solo se ce n'è una nuova (un puntino sull'ingranaggio e un avviso in Impostazioni → Dati) e propone il download.
 - **Aggiornare su Windows con un comando**: scarica l'ultima release, aggiorna la cartella e apre `chrome://extensions`; resta solo «Ricarica» (Chrome non permette installazioni silenziose fuori dal Web Store).
 
   ```powershell
@@ -83,7 +89,7 @@ Dettagli completi nell'[informativa sulla privacy](PRIVACY.md).
   ```
 
   La cartella è `D:\Deskly\deskly` se esiste, altrimenti `%LOCALAPPDATA%\Deskly\extension`; si può scegliere con `-Path`.
-- **Chrome Web Store**: in arrivo come estensione pubblica. Si installa con un clic e si aggiorna da sola (la versione dello store non controlla GitHub).
+- **Chrome Web Store**: [disponibile qui](https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg). Si installa con un clic e si aggiorna da sola (la versione dello store non controlla GitHub).
 
 ## Sviluppo
 
