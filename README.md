@@ -91,6 +91,10 @@ Dettagli completi nell'[informativa sulla privacy](PRIVACY.md).
   La cartella è `D:\Deskly\deskly` se esiste, altrimenti `%LOCALAPPDATA%\Deskly\extension`; si può scegliere con `-Path`.
 - **Chrome Web Store**: [disponibile qui](https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg). Si installa con un clic e si aggiorna da sola (la versione dello store non controlla GitHub).
 
+## Supporta il progetto
+
+Deskly è gratuita e open source. Se ti è utile, puoi [offrirmi un caffè su Ko-fi](https://ko-fi.com/imdenntv): aiuta a tenere vivi gli aggiornamenti. Anche una segnalazione o una stella su GitHub sono benvenute.
+
 ## Sviluppo
 
 Nessuna build: JavaScript e CSS puri. La cartella `tools/` serve solo in sviluppo e non fa parte del pacchetto.
