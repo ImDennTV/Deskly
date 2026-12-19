@@ -1,108 +1,116 @@
-# Deskly — Cartelle di siti e link
+<p align="center"><img src=".github/images/banner.jpg" alt="Deskly: every site, in its folder" width="100%"></p>
 
-Estensione Chrome (Manifest V3) per organizzare siti e link in cartelle con nome, icona e colore.
-Risolve due limiti di Chrome: i 10 collegamenti della nuova scheda e i gruppi di schede che spariscono quando si chiudono.
+<h1 align="center">Deskly</h1>
 
-**[Installa da Chrome Web Store](https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg)** — un clic, si aggiorna da sola.
+<p align="center">
+  Organize sites and links into folders, and open a whole folder as a Chrome tab group.<br>
+  <b>English</b> · <a href="README.it.md">Italiano</a>
+</p>
 
-## Installazione dal Chrome Web Store (consigliata)
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg"><img src="https://img.shields.io/chrome-web-store/v/hfhhgfdkbpnnkikkadjagmhplgigmdjg?label=Chrome%20Web%20Store&color=8b7cf6" alt="Chrome Web Store version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/ImDennTV/Deskly?color=8b7cf6" alt="MIT license"></a>
+</p>
 
-Apri la [pagina di Deskly sul Chrome Web Store](https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg) e clicca **Aggiungi a Chrome**.
+Chrome limits the new tab page to 10 shortcuts, and tab groups are easy to lose once closed. Deskly replaces both with folders that have a name, an icon and a color, available from the new tab page and the side panel.
 
-## Installazione manuale (cartella non pacchettizzata)
+## Features
 
-1. Estrai lo zip (o usa la cartella `deskly`).
-2. Apri `chrome://extensions` e attiva **Modalità sviluppatore** (in alto a destra).
-3. Clicca **Carica estensione non pacchettizzata** e scegli la cartella che contiene `manifest.json`.
-4. Si apre la nuova scheda di Deskly con la configurazione iniziale: scegli un kit di partenza o parti da zero.
+- **Folders as tab groups.** Open every link of a folder in one click, grouped with the folder's name and color. Sites already open are reused instead of duplicated.
+- **Save tabs as a folder.** Turn a tab group, or the whole window, into a folder.
+- **Search.** Folders, web suggestions and, if you allow it, browsing history in a single bar.
+- **Sync (optional).** Folders, settings and themes travel through your Chrome account. Off by default.
+- **Automatic backups.** The last five copies of your data are kept on your computer.
+- **Import and export.** Import from bookmarks, Toby, OneTab and Raindrop; export as JSON or bookmarks.
+- **Customization.** 64 ready-made themes or your own, four layouts, custom backgrounds and fonts.
+- **Six languages.** English, Italian, Spanish, German, French and Brazilian Portuguese.
 
-Richiede Chrome 114 o successivo. Non spostare né cancellare la cartella dopo l'installazione: Chrome la legge da lì.
-
-## Come si usa
-
-- **Pannello laterale**: clicca l'icona di Deskly nella barra degli strumenti.
-- **Nuova scheda**: ogni nuova scheda mostra le tue cartelle, con ricerca.
-- **Aggiungi**: pulsante «Aggiungi», oppure clic destro su una pagina o un link → «Aggiungi a Deskly».
-- **Apri una cartella intera**: si aprono tutti i link come gruppo di schede con nome e colore della cartella. Se un sito è già aperto, Deskly passa a quella scheda invece di duplicarla.
-- **Ordina**: trascina link e cartelle.
-- **Annulla**: ogni modifica si può annullare (Ctrl/⌘+Z o dal messaggio che compare).
-
-### Scorciatoie
-
-| Azione | Tasti |
+| Dark theme | Light theme |
 | --- | --- |
-| Apri il pannello | Alt+Shift+D |
-| Aggiungi la pagina corrente | Alt+Shift+S |
-| Cerca nel pannello / nella nuova scheda | Ctrl/⌘+K |
-| Cerca dalla barra degli indirizzi | scrivi `dk`, poi Spazio, poi il nome |
+| ![New tab page, dark theme](.github/images/new-tab.jpg) | ![New tab page, light theme](.github/images/new-tab-light.jpg) |
 
-Le scorciatoie si possono cambiare in `chrome://extensions/shortcuts`.
+## Installation
 
-## Ricerca e suggerimenti
+**Recommended:** install Deskly from the [Chrome Web Store](https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg). Updates are automatic.
 
-- La barra della nuova scheda funziona come quella di Chrome: mentre scrivi mostra le tue cartelle, la cronologia e i suggerimenti web. Invio apre il primo risultato o cerca sul web.
-- Sotto la barra c'è la prima riga «testo – Ricerca Google», poi i completamenti (la parte che hai già scritto resta normale, il resto è in grassetto) e, quando Google lo propone, i siti con la loro icona. Con Google o Chrome come motore c'è anche il pulsante **AI Mode** (o **Alt+Invio**) che apre la ricerca in modalità AI di Google. Le foto e i sottotitoli dei risultati "entità" (come nella barra di Chrome) non sono disponibili per le estensioni: restano solo testo e icona.
-- Quando aggiungi un link basta scrivere una parola ("terminal"): Deskly la cerca nella cronologia e ti propone l'indirizzo giusto.
-- «Suggeriti per te» propone i siti che visiti di più e che non hai ancora salvato; «Organizza i miei siti» li divide per categoria in cartelle.
+<details>
+<summary>Manual installation</summary>
 
-## Personalizzazione
+1. Download the zip from the [latest release](https://github.com/ImDennTV/Deskly/releases/latest) and extract it to a permanent folder.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder that contains `manifest.json`.
 
-**Temi personalizzati** (Impostazioni → Aspetto): parti da un preset (64 temi pronti, scuri e chiari: Nord, Dracula, Synthwave, Tokyo, Sakura, Limone, Pop e molti altri, applicabili con un clic) o crea il tuo scegliendo quattro colori; fino a 12 temi, duplicabili, esportabili e importabili come testo. Le **etichette** dei link si aggiungono con un selettore a icone, le **icone dei siti** sono in alta qualità (128 px; con «Icone dal sito» in Comportamento Deskly prende anche quelle grandi dal sito stesso, dopo un tuo permesso) e il gruppo di schede di Chrome si scioglie da solo: la nuova scheda di Deskly non resta mai dentro un gruppo.
+On Windows, this command downloads the latest release to `%LOCALAPPDATA%\Deskly\extension`. Run it again to update, then reload the extension.
 
-**Disposizione e ordine** (Impostazioni → Pagina): scegli con anteprime il layout (griglia, solo icone, elenco, compatta), le colonne di cartelle (auto, 1–4), la disposizione a righe o a mosaico (senza buchi tra cartelle di altezza diversa), la dimensione delle icone e la larghezza. Cartelle e link si possono ordinare a mano, per nome, per numero di link o per uso/recenza (solo nella vista: il tuo ordine salvato non cambia); dal menu ⋯ di una cartella la sposti (in cima, prima, dopo, in fondo) o la rendi larga (2 colonne), con i preferiti in cima e il numero di link visibili per cartella. In Aspetto scegli stile delle carte e forma delle icone (arrotondata, cerchio, quadrata); in Comportamento decidi se aprire i link nella stessa scheda.
-
-Impostazioni (icona ingranaggio), in cinque schede: **Aspetto** (tema, colore d'accento, font, stile delle carte, densità, angoli, lingua), **Sfondo** (aurora, sfumatura, tinta unita o una tua immagine, grana, effetti), **Pagina** (layout, dimensione delle tessere, larghezza, riquadro con logo e nome, orologio e data, sezioni da mostrare), **Comportamento** (raggruppamento schede, motore di ricerca, suggerimenti web e cronologia) e **Dati**.
-
-Il piede di pagina di Chrome («Personalizza Chrome») non si può togliere da un'estensione: clic destro su di esso → nascondi.
-
-## Backup e condivisione
-
-- **Esporta / Importa** (Impostazioni → Dati): un file JSON con tutte le cartelle. È il modo più semplice per mandare la tua configurazione a un collega, che la importa dopo aver installato Deskly.
-- I dati restano sul tuo computer in `chrome.storage.local`. Le uniche richieste in rete sono tre, tutte spegnibili: i suggerimenti web di Google mentre scrivi nella barra (Impostazioni → Comportamento; viene inviato solo il testo digitato), le icone ad alta qualità dei siti (servizio favicon di Google: viene inviato solo il dominio del sito; si spegne in Impostazioni → Comportamento, e Chrome usa le sue icone locali) e il controllo degli aggiornamenti su GitHub (Impostazioni → Dati → Aggiornamenti; non viene inviato nulla).
-
-Dettagli completi nell'[informativa sulla privacy](PRIVACY.md).
-
-## Permessi
-
-| Permesso | Perché |
-| --- | --- |
-| `storage` | salvare cartelle e impostazioni |
-| `tabs`, `tabGroups` | aprire i link, riusare le schede già aperte, creare i gruppi |
-| `sidePanel` | il pannello laterale |
-| `contextMenus` | «Aggiungi a Deskly» |
-| `favicon` | mostrare l'icona di ogni sito (letta localmente da Chrome) |
-| `history`, `topSites` | cercare nella cronologia e proporti i siti più visitati (restano in locale) |
-| `search` | cercare con il motore predefinito di Chrome |
-| host `suggestqueries.google.com` | suggerimenti web mentre scrivi |
-| host `t3.gstatic.com` | icone dei siti ad alta qualità (solo il dominio) |
-| host opzionali `https://*/*`, `http://*/*` | solo se attivi «Icone dal sito»: scaricare l'icona grande dal sito (chiesto in quel momento, revocato se spegni)
-| host `api.github.com` | sapere se esiste una versione più recente (solo lettura, nessun dato inviato) |
-| `bookmarks` (opzionale) | solo se importi i preferiti; viene chiesto in quel momento |
-
-## Distribuzione
-
-- **GitHub**: le versioni sono anche nelle [Releases](https://github.com/ImDennTV/Deskly/releases) di GitHub. Deskly controlla da solo se ce n'è una nuova (un puntino sull'ingranaggio e un avviso in Impostazioni → Dati) e propone il download.
-- **Aggiornare su Windows con un comando**: scarica l'ultima release, aggiorna la cartella e apre `chrome://extensions`; resta solo «Ricarica» (Chrome non permette installazioni silenziose fuori dal Web Store).
-
-  ```powershell
-  irm https://raw.githubusercontent.com/ImDennTV/Deskly/main/install.ps1 | iex
-  ```
-
-  La cartella è `D:\Deskly\deskly` se esiste, altrimenti `%LOCALAPPDATA%\Deskly\extension`; si può scegliere con `-Path`.
-- **Chrome Web Store**: [disponibile qui](https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg). Si installa con un clic e si aggiorna da sola (la versione dello store non controlla GitHub).
-
-## Supporta il progetto
-
-Deskly è gratuita e open source. Se ti è utile, puoi [offrirmi un caffè su Ko-fi](https://ko-fi.com/imdenntv): aiuta a tenere vivi gli aggiornamenti. Anche una segnalazione o una stella su GitHub sono benvenute.
-
-## Sviluppo
-
-Nessuna build: JavaScript e CSS puri. La cartella `tools/` serve solo in sviluppo e non fa parte del pacchetto.
-
-```bash
-node tools/serve.mjs          # anteprima su http://localhost:5178/sidepanel.html e /newtab.html
-node tools/test-background.mjs  # prova del service worker con un finto chrome
-node tools/check-icons.mjs      # controlla che le icone usate esistano
+```powershell
+irm https://raw.githubusercontent.com/ImDennTV/Deskly/main/install.ps1 | iex
 ```
 
-In anteprima web le icone dei siti arrivano da un servizio esterno; nell'estensione vera le legge dalla cache di Chrome (`_favicon`), senza contattare nessuno.
+</details>
+
+Requires Chrome 114 or later.
+
+## Keyboard shortcuts
+
+| Action | Keys |
+| --- | --- |
+| Open the side panel | `Alt+Shift+D` |
+| Add the current page | `Alt+Shift+S` |
+| Search | `Ctrl+K` / `⌘K` |
+| Undo | `Ctrl+Z` / `⌘Z` |
+| Search from the address bar | `dk`, then `Space` |
+
+The first two can be changed at `chrome://extensions/shortcuts`.
+
+## Privacy
+
+Deskly has no server, no account and no analytics. Your data stays in `chrome.storage.local`, and in your Chrome account if you turn on sync. These network requests can all be turned off in Settings:
+
+| Request | Data sent |
+| --- | --- |
+| Web suggestions (`suggestqueries.google.com`) | the text typed in the search bar |
+| Site icons (`t3.gstatic.com`) | the site's domain |
+| Update check (`api.github.com`), manual installs only | none |
+
+See the full [privacy policy](PRIVACY.md).
+
+<details>
+<summary>Permissions</summary>
+
+| Permission | Used for |
+| --- | --- |
+| `storage` | saving folders and settings |
+| `tabs`, `tabGroups` | opening links, reusing open tabs, creating groups |
+| `sidePanel` | the side panel |
+| `contextMenus` | the "Add to Deskly" menu |
+| `favicon` | showing site icons from Chrome's local cache |
+| `search` | searching with Chrome's default engine |
+| `history`, `topSites` (optional) | history search and suggested sites |
+| `bookmarks` (optional) | importing bookmarks |
+| access to all sites (optional) | downloading high-resolution icons from the sites themselves |
+
+Optional permissions are requested only when you turn on the feature that needs them.
+
+</details>
+
+## Development
+
+Deskly is plain JavaScript (ES modules) and CSS, with no dependencies and no build step. Clone the repository, load it as an unpacked extension and reload it after each change.
+
+| Path | Contents |
+| --- | --- |
+| `src/background.js` | service worker: tabs, groups, context menus, shortcuts |
+| `src/core/` | data, migrations, sync, search, themes, translations |
+| `src/ui/` | interface shared by the new tab page and the side panel |
+| `src/styles/` | stylesheets |
+| `docs/` | page shown after uninstalling |
+
+Bug reports and suggestions are welcome in the [issues](https://github.com/ImDennTV/Deskly/issues).
+
+## Support
+
+Deskly is free and open source. You can support its development on [Ko-fi](https://ko-fi.com/imdenntv).
+
+## License
+
+[MIT](LICENSE)

@@ -1,7 +1,22 @@
-﻿tools/
-NOTES.md
+# Local notes and tooling: only the public documents are tracked
+/*.md
+!/README.md
+!/PRIVACY.md
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+tools/
+store/
+
+# Editor and tool settings
+.*/
+!/.github/
+.mcp.json
+*.local.*
+
+# Build output
 *.zip
 node_modules/
+
+# System files
 .DS_Store
 Thumbs.db
-
