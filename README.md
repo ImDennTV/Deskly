@@ -3,8 +3,7 @@
 <h1 align="center">Deskly</h1>
 
 <p align="center">
-  Organize sites and links into folders, and open a whole folder as a Chrome tab group.<br>
-  <b>English</b> · <a href="README.it.md">Italiano</a>
+  Organize sites and links into folders, and open a whole folder as a Chrome tab group.
 </p>
 
 <p align="center">
@@ -18,12 +17,10 @@ Chrome limits the new tab page to 10 shortcuts, and tab groups are easy to lose 
 
 - **Folders as tab groups.** Open every link of a folder in one click, grouped with the folder's name and color. Sites already open are reused instead of duplicated.
 - **Save tabs as a folder.** Turn a tab group, or the whole window, into a folder.
-- **Search.** Folders, web suggestions and, if you allow it, browsing history in a single bar.
-- **Sync (optional).** Folders, settings and themes travel through your Chrome account. Off by default.
-- **Automatic backups.** The last five copies of your data are kept on your computer.
-- **Import and export.** Import from bookmarks, Toby, OneTab and Raindrop; export as JSON or bookmarks.
+- **Search.** Folders, browsing history and web suggestions in a single bar.
+- **Import and export.** Import your bookmarks, or save and restore everything as a JSON file.
 - **Customization.** 64 ready-made themes or your own, four layouts, custom backgrounds and fonts.
-- **Six languages.** English, Italian, Spanish, German, French and Brazilian Portuguese.
+- **Two languages.** English and Italian.
 
 | Dark theme | Light theme |
 | --- | --- |
@@ -64,7 +61,7 @@ The first two can be changed at `chrome://extensions/shortcuts`.
 
 ## Privacy
 
-Deskly has no server, no account and no analytics. Your data stays in `chrome.storage.local`, and in your Chrome account if you turn on sync. These network requests can all be turned off in Settings:
+Deskly has no server, no account and no analytics. Your data stays in `chrome.storage.local`, on your computer. These network requests can all be turned off in Settings:
 
 | Request | Data sent |
 | --- | --- |
@@ -85,7 +82,7 @@ See the full [privacy policy](PRIVACY.md).
 | `contextMenus` | the "Add to Deskly" menu |
 | `favicon` | showing site icons from Chrome's local cache |
 | `search` | searching with Chrome's default engine |
-| `history`, `topSites` (optional) | history search and suggested sites |
+| `history`, `topSites` | history search and suggested sites |
 | `bookmarks` (optional) | importing bookmarks |
 | access to all sites (optional) | downloading high-resolution icons from the sites themselves |
 
@@ -100,10 +97,9 @@ Deskly is plain JavaScript (ES modules) and CSS, with no dependencies and no bui
 | Path | Contents |
 | --- | --- |
 | `src/background.js` | service worker: tabs, groups, context menus, shortcuts |
-| `src/core/` | data, migrations, sync, search, themes, translations |
+| `src/core/` | data, search, themes, translations |
 | `src/ui/` | interface shared by the new tab page and the side panel |
 | `src/styles/` | stylesheets |
-| `docs/` | page shown after uninstalling |
 
 Bug reports and suggestions are welcome in the [issues](https://github.com/ImDennTV/Deskly/issues).
 
