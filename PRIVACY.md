@@ -1,6 +1,27 @@
-# Deskly – Informativa sulla privacy / Privacy policy
+# Deskly privacy policy
 
-Ultimo aggiornamento / Last updated: 2026-12-04
+Last updated: 2026-12-04 · [Versione italiana](#italiano)
+
+Deskly is a Chrome extension that organizes sites and links into folders. **It does not collect, sell or share personal data.** There is no Deskly server: no account, no analytics, no ads.
+
+**Data stored on your device.** Folders, links, settings and usage statistics (used to sort by recency) stay in `chrome.storage.local` on your device. Export and import work only through a file you choose.
+
+**History and top sites.** The `history` and `topSites` permissions are used to search your history from the new-tab search bar and to suggest your most visited sites. They are read on the device and sent to no one.
+
+**Network requests (all can be turned off in Settings):**
+
+- *Web suggestions*: while you type in the search bar, the typed text is sent to `suggestqueries.google.com` to get suggestions. Turn it off in Settings → Behavior.
+- *High-quality site icons*: only the site's domain is sent to `t3.gstatic.com` (Google's favicon service). When off, Deskly uses Chrome's local icons.
+- *Icons from the site* (optional): only if you enable it, and only after your permission, Deskly downloads the large icon from the site itself.
+- *Updates* (only for the version installed by hand from GitHub): a read-only request to `api.github.com` to see whether a newer version exists; nothing is sent. This feature does not exist in the Chrome Web Store version.
+
+These requests are handled by the respective services (Google, GitHub) under their own policies. Deskly adds no identifiers or cookies.
+
+**Bookmarks.** Bookmark access is optional and requested only when you import bookmarks; the data stays on your device.
+
+**Children.** Deskly is not directed at children and collects no data about anyone.
+
+**Contact.** Questions or reports: https://github.com/ImDennTV/Deskly/issues
 
 ## Italiano
 
@@ -24,26 +45,3 @@ Queste richieste sono gestite dai rispettivi servizi (Google, GitHub) secondo le
 **Bambini.** Deskly non è rivolto ai minori e non raccoglie dati su nessuno.
 
 **Contatti.** Domande o segnalazioni: https://github.com/ImDennTV/Deskly/issues
-
-## English
-
-Deskly is a Chrome extension that organizes sites and links into folders. **It does not collect, sell or share personal data.** There is no Deskly server: no account, no analytics, no ads.
-
-**Data stored on your device.** Folders, links, settings and usage statistics (used to sort by recency) stay in `chrome.storage.local` on your device. Export and import work only through a file you choose.
-
-**History and top sites.** The `history` and `topSites` permissions are used to search your history from the new-tab search bar and to suggest your most visited sites. They are read on the device and sent to no one.
-
-**Network requests (all can be turned off in Settings):**
-
-- *Web suggestions*: while you type in the search bar, the typed text is sent to `suggestqueries.google.com` to get suggestions. Turn it off in Settings → Behavior.
-- *High-quality site icons*: only the site's domain is sent to `t3.gstatic.com` (Google's favicon service). When off, Deskly uses Chrome's local icons.
-- *Icons from the site* (optional): only if you enable it, and only after your permission, Deskly downloads the large icon from the site itself.
-- *Updates* (only for the version installed by hand from GitHub): a read-only request to `api.github.com` to see whether a newer version exists; nothing is sent. This feature does not exist in the Chrome Web Store version.
-
-These requests are handled by the respective services (Google, GitHub) under their own policies. Deskly adds no identifiers or cookies.
-
-**Bookmarks.** Bookmark access is optional and requested only when you import bookmarks; the data stays on your device.
-
-**Children.** Deskly is not directed at children and collects no data about anyone.
-
-**Contact.** Questions or reports: https://github.com/ImDennTV/Deskly/issues
