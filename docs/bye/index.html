@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Deskly · Arrivederci</title>
+<link rel="icon" href="../assets/icon-128.png">
+<style>
+/* Page that opens when someone uninstalls Deskly.
+   The feedback form is set by TALLY_ID, in the script at the bottom. */
+@font-face { font-family: Geist; src: url(../assets/geist-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Geist; src: url(../assets/geist-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Instrument Serif'; src: url(../assets/instrument-serif-latin-400-italic.woff2) format('woff2'); font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --bg: #0c0c0d; --panel: #141417; --panel-2: #1a1a1f; --line: #26262d; --line-2: #34343d;
+  --text: #edeef0; --text-2: #b0b4ba; --text-3: #868b94;
+  --accent: #8b7cf6; --accent-soft: rgba(139, 124, 246, .16); --accent-line: rgba(139, 124, 246, .55);
+  --ok: #30a46c; --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 15px/1.6 Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: ''; position: fixed; inset: -20vh -10vw auto; height: 70vh; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 60% at 50% 0%, rgba(139, 124, 246, .22), transparent 70%);
+}
+.wrap { max-width: 640px; margin: 0 auto; padding-block: max(48px, 9vh) 40px; display: grid; gap: 28px; }
+
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-weight: 600; letter-spacing: -.01em; }
+.brand img { width: 28px; height: 28px; border-radius: 8px; }
+
+h1 { margin: 0; font-size: clamp(30px, 6vw, 42px); line-height: 1.1; letter-spacing: -.025em; font-weight: 650; text-wrap: balance; }
+h1 em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: var(--accent); letter-spacing: 0; }
+.lead { margin: 10px 0 0; color: var(--text-2); max-width: 52ch; }
+
+.card { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 16px; }
+.step { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+
+.reasons { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.reason {
+  display: flex; align-items: center; gap: 10px; text-align: left; width: 100%;
+  padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: transparent;
+  color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
+  transition: border-color .15s var(--ease), background .15s var(--ease), transform .15s var(--ease);
+}
+.reason:hover { border-color: var(--line-2); background: rgba(255, 255, 255, .03); transform: translateY(-1px); }
+.reason:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.reason[aria-pressed="true"] { border-color: var(--accent-line); background: var(--accent-soft); }
+.reason .e { font-size: 18px; line-height: 1; width: 22px; text-align: center; flex: none; }
+
+.more { display: grid; gap: 12px; animation: rise .35s var(--ease) both; }
+.more[hidden] { display: none; }
+.tally { width: 100%; min-height: 180px; border: 0; color-scheme: normal; }
+.hint { margin: 0; font-size: 13.5px; color: var(--text-2); }
+.hint a, .foot a { color: var(--text); text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+
+.thanks { display: flex; gap: 14px; align-items: flex-start; animation: rise .35s var(--ease) both; }
+.thanks[hidden] { display: none; }
+.thanks .tick { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(48, 164, 108, .16); color: var(--ok); font-size: 18px; }
+.thanks h2 { margin: 2px 0 4px; font-size: 17px; }
+.thanks p { margin: 0; color: var(--text-2); }
+
+.back { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 18px 22px; border: 1px dashed var(--line-2); border-radius: 18px; }
+.back p { margin: 0; color: var(--text-2); font-size: 14px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; transition: filter .15s; }
+.btn:hover { filter: brightness(1.08); }
+
+.foot { color: var(--text-3); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .more, .thanks { animation: none; } .reason { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><img src="../assets/icon-128.png" alt="" width="28" height="28"> Deskly</div>
+
+  <header>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+  </header>
+
+  <section class="card" aria-labelledby="q1">
+    <div class="step" id="q1"></div>
+    <div class="reasons" id="reasons" role="group" aria-labelledby="q1"></div>
+
+    <div class="more" id="more" hidden>
+      <div class="step" id="q2"></div>
+      <div id="slot"></div>
+      <p class="hint" id="bug" hidden></p>
+    </div>
+
+    <div class="thanks" id="thanks" hidden role="status">
+      <div class="tick" aria-hidden="true">✓</div>
+      <div><h2 id="ty-t"></h2><p id="ty-d"></p></div>
+    </div>
+  </section>
+
+  <aside class="back">
+    <p id="back-d"></p>
+    <a class="btn" id="back-b" href="https://chromewebstore.google.com/detail/hfhhgfdkbpnnkikkadjagmhplgigmdjg" target="_blank" rel="noopener"></a>
+  </aside>
+
+  <footer class="foot">
+    <span id="anon"></span>
+    <a href="https://github.com/ImDennTV/Deskly" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/ImDennTV/Deskly/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a>
+  </footer>
+</main>
+
+<script>
+// Tally form ID (the last part of tally.so/r/XXXXXX). Empty = the page still works, without sending.
+const TALLY_ID = 'Geroz2';
+const REPO = 'https://github.com/ImDennTV/Deskly/issues/new';
+
+const REASONS = [['little', '💤'], ['missing', '🧩'], ['broken', '🐞'], ['complex', '🌀'], ['other_app', '🔁'], ['temp', '⏳'], ['other', '💬']];
+
+const T = {
+  it: {
+    title: 'Deskly è stata <em>rimossa</em>', lead: 'Ci dispiace vederti andare. Ci dici in un clic perché? Aiuta a rendere Deskly migliore per tutti.',
+    q1: 'Perché l’hai tolta?', q2: 'Vuoi aggiungere qualcosa? Poi premi ✓ per inviare', q: 'Cosa possiamo migliorare?',
+    little: 'Non la usavo abbastanza', missing: 'Mi mancava una funzione', broken: 'Qualcosa non funzionava', complex: 'Troppo complicata', other_app: 'Ho trovato un’alternativa', temp: 'La reinstallo, era una prova', other: 'Altro',
+    bug: 'Hai trovato un errore? <a href="' + REPO + '" target="_blank" rel="noopener">Aprilo su GitHub</a> e lo sistemiamo.',
+    tyT: 'Grazie, ricevuto.', tyD: 'Ogni risposta viene letta. Buona navigazione!', tyLocal: 'Grazie per averlo detto.',
+    backD: 'Hai cambiato idea? Deskly ti aspetta.', backB: 'Reinstalla Deskly',
+    anon: 'Anonimo: niente email, niente dati dalle tue cartelle.',
+  },
+  en: {
+    title: 'Deskly has been <em>removed</em>', lead: 'Sorry to see you go. Could you tell us why in one click? It helps make Deskly better for everyone.',
+    q1: 'Why did you remove it?', q2: 'Anything to add? Then press ✓ to send', q: 'What could we do better?',
+    little: 'I didn’t use it enough', missing: 'A feature was missing', broken: 'Something didn’t work', complex: 'Too complicated', other_app: 'I found an alternative', temp: 'Just testing, I’ll reinstall', other: 'Something else',
+    bug: 'Found a bug? <a href="' + REPO + '" target="_blank" rel="noopener">Report it on GitHub</a> and we’ll fix it.',
+    tyT: 'Thanks, got it.', tyD: 'Every answer gets read. Happy browsing!', tyLocal: 'Thanks for letting us know.',
+    backD: 'Changed your mind? Deskly is waiting for you.', backB: 'Reinstall Deskly',
+    anon: 'Anonymous: no email, no data from your folders.',
+  },
+  es: {
+    title: 'Deskly se ha <em>eliminado</em>', lead: 'Sentimos verte marchar. ¿Nos dices por qué con un clic? Ayuda a mejorar Deskly para todos.',
+    q1: '¿Por qué la quitaste?', q2: '¿Quieres añadir algo? Luego pulsa ✓ para enviar', q: '¿Qué podríamos mejorar?',
+    little: 'No la usaba lo suficiente', missing: 'Me faltaba una función', broken: 'Algo no funcionaba', complex: 'Demasiado complicada', other_app: 'Encontré una alternativa', temp: 'Era una prueba, la reinstalo', other: 'Otro motivo',
+    bug: '¿Encontraste un error? <a href="' + REPO + '" target="_blank" rel="noopener">Ábrelo en GitHub</a> y lo arreglamos.',
+    tyT: 'Gracias, recibido.', tyD: 'Leemos cada respuesta. ¡Feliz navegación!', tyLocal: 'Gracias por contárnoslo.',
+    backD: '¿Cambiaste de idea? Deskly te espera.', backB: 'Reinstalar Deskly',
+    anon: 'Anónimo: sin correo, sin datos de tus carpetas.',
+  },
+  de: {
+    title: 'Deskly wurde <em>entfernt</em>', lead: 'Schade, dass du gehst. Sagst du uns mit einem Klick, warum? Das hilft, Deskly für alle besser zu machen.',
+    q1: 'Warum hast du es entfernt?', q2: 'Möchtest du noch etwas sagen? Dann ✓ drücken zum Senden', q: 'Was können wir besser machen?',
+    little: 'Ich habe es zu selten genutzt', missing: 'Mir fehlte eine Funktion', broken: 'Etwas hat nicht funktioniert', complex: 'Zu kompliziert', other_app: 'Ich habe eine Alternative gefunden', temp: 'Nur ein Test, ich installiere neu', other: 'Etwas anderes',
+    bug: 'Einen Fehler gefunden? <a href="' + REPO + '" target="_blank" rel="noopener">Melde ihn auf GitHub</a>, wir beheben ihn.',
+    tyT: 'Danke, angekommen.', tyD: 'Jede Antwort wird gelesen. Viel Spaß beim Surfen!', tyLocal: 'Danke, dass du es uns sagst.',
+    backD: 'Doch umentschieden? Deskly wartet auf dich.', backB: 'Deskly neu installieren',
+    anon: 'Anonym: keine E-Mail, keine Daten aus deinen Ordnern.',
+  },
+  fr: {
+    title: 'Deskly a été <em>supprimée</em>', lead: 'Dommage de vous voir partir. Vous nous dites pourquoi en un clic ? Cela aide à améliorer Deskly pour tous.',
+    q1: 'Pourquoi l’avez-vous retirée ?', q2: 'Quelque chose à ajouter ? Puis appuyez sur ✓ pour envoyer', q: 'Que pourrions-nous améliorer ?',
+    little: 'Je ne l’utilisais pas assez', missing: 'Il manquait une fonction', broken: 'Quelque chose ne marchait pas', complex: 'Trop compliquée', other_app: 'J’ai trouvé une alternative', temp: 'Simple essai, je la réinstalle', other: 'Autre chose',
+    bug: 'Un bug ? <a href="' + REPO + '" target="_blank" rel="noopener">Signalez-le sur GitHub</a> et on le corrige.',
+    tyT: 'Merci, bien reçu.', tyD: 'Chaque réponse est lue. Bonne navigation !', tyLocal: 'Merci de nous l’avoir dit.',
+    backD: 'Vous avez changé d’avis ? Deskly vous attend.', backB: 'Réinstaller Deskly',
+    anon: 'Anonyme : pas d’e-mail, aucune donnée de vos dossiers.',
+  },
+  pt: {
+    title: 'O Deskly foi <em>removido</em>', lead: 'Que pena ver você partir. Conta pra gente o motivo com um clique? Isso ajuda a melhorar o Deskly para todos.',
+    q1: 'Por que você removeu?', q2: 'Quer acrescentar algo? Depois toque em ✓ para enviar', q: 'O que podemos melhorar?',
+    little: 'Eu não usava o suficiente', missing: 'Faltava uma função', broken: 'Algo não funcionava', complex: 'Complicado demais', other_app: 'Encontrei uma alternativa', temp: 'Era um teste, vou reinstalar', other: 'Outro motivo',
+    bug: 'Achou um erro? <a href="' + REPO + '" target="_blank" rel="noopener">Abra no GitHub</a> e a gente corrige.',
+    tyT: 'Obrigado, recebido.', tyD: 'Lemos cada resposta. Boa navegação!', tyLocal: 'Obrigado por nos contar.',
+    backD: 'Mudou de ideia? O Deskly está esperando você.', backB: 'Reinstalar o Deskly',
+    anon: 'Anônimo: sem e-mail, sem dados das suas pastas.',
+  },
+  ro: {
+    title: 'Deskly a fost <em>eliminat</em>', lead: 'Ne pare rău că pleci. Ne spui într-un clic de ce? Ne ajută să facem Deskly mai bun pentru toți.',
+    q1: 'De ce l-ai eliminat?', q2: 'Vrei să mai adaugi ceva? Apoi apasă ✓ ca să trimiți', q: 'Ce am putea face mai bine?',
+    little: 'Nu îl foloseam destul', missing: 'Îmi lipsea o funcție', broken: 'Ceva nu funcționa', complex: 'Prea complicat', other_app: 'Am găsit o alternativă', temp: 'Doar un test, îl reinstalez', other: 'Altceva',
+    bug: 'Ai găsit o eroare? <a href="' + REPO + '" target="_blank" rel="noopener">Raporteaz-o pe GitHub</a> și o reparăm.',
+    tyT: 'Mulțumim, am primit.', tyD: 'Citim fiecare răspuns. Navigare plăcută!', tyLocal: 'Mulțumim că ne-ai spus.',
+    backD: 'Te-ai răzgândit? Deskly te așteaptă.', backB: 'Reinstalează Deskly',
+    anon: 'Anonim: fără e-mail, fără date din dosarele tale.',
+  },
+};
+
+const params = new URLSearchParams(location.search);
+// A different follow-up question for each reason: more useful answers.
+const QR = {
+  it: { little: 'Cosa te l’avrebbe fatta usare di più?', missing: 'Quale funzione ti mancava?', broken: 'Cosa non funzionava?', complex: 'Cosa ti è sembrato complicato?', other_app: 'Quale hai scelto al suo posto?', temp: 'Qualcosa da segnalare?', other: 'Raccontaci pure.' },
+  en: { little: 'What would have made you use it more?', missing: 'Which feature were you missing?', broken: 'What didn’t work?', complex: 'What felt complicated?', other_app: 'Which one did you pick instead?', temp: 'Anything to report?', other: 'Tell us more.' },
+  es: { little: '¿Qué te habría hecho usarla más?', missing: '¿Qué función te faltaba?', broken: '¿Qué no funcionaba?', complex: '¿Qué te pareció complicado?', other_app: '¿Cuál elegiste en su lugar?', temp: '¿Algo que comentar?', other: 'Cuéntanos.' },
+  de: { little: 'Was hätte dich dazu gebracht, es öfter zu nutzen?', missing: 'Welche Funktion hat dir gefehlt?', broken: 'Was hat nicht funktioniert?', complex: 'Was war zu kompliziert?', other_app: 'Was nutzt du stattdessen?', temp: 'Gibt es etwas zu melden?', other: 'Erzähl uns mehr.' },
+  fr: { little: 'Qu’est-ce qui vous l’aurait fait utiliser davantage ?', missing: 'Quelle fonction vous manquait ?', broken: 'Qu’est-ce qui ne marchait pas ?', complex: 'Qu’est-ce qui vous a paru compliqué ?', other_app: 'Laquelle avez-vous choisie à la place ?', temp: 'Quelque chose à signaler ?', other: 'Dites-nous en plus.' },
+  pt: { little: 'O que faria você usar mais?', missing: 'Qual função faltava?', broken: 'O que não funcionava?', complex: 'O que pareceu complicado?', other_app: 'Qual você escolheu no lugar?', temp: 'Algo a relatar?', other: 'Conte pra gente.' },
+  ro: { little: 'Ce te-ar fi făcut să îl folosești mai des?', missing: 'Ce funcție îți lipsea?', broken: 'Ce nu funcționa?', complex: 'Ce ți s-a părut complicat?', other_app: 'Pe care l-ai ales în loc?', temp: 'Ceva de semnalat?', other: 'Spune-ne mai multe.' },
+};
+const pick = (x) => { const b = String(x || '').toLowerCase().slice(0, 2); return T[b] ? b : null; };
+const lang = pick(params.get('l')) || pick(navigator.language) || 'en';
+const ver = (params.get('v') || '').replace(/[^0-9.]/g, '').slice(0, 12);
+const s = T[lang];
+const $ = (id) => document.getElementById(id);
+
+document.title = 'Deskly';
+document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+$('title').innerHTML = s.title;
+for (const k of ['lead', 'q1', 'q2']) $(k).textContent = s[k];
+$('back-d').textContent = s.backD;
+$('back-b').textContent = s.backB;
+$('anon').textContent = s.anon;
+$('bug').innerHTML = s.bug;
+$('ty-t').textContent = s.tyT;
+$('ty-d').textContent = s.tyD;
+
+let chosen = null;
+let frame = null;
+
+function thanks(local) {
+  if (local) $('ty-d').textContent = s.tyLocal;
+  $('more').hidden = true;
+  $('reasons').querySelectorAll('button').forEach((b) => (b.disabled = true));
+  $('thanks').hidden = false;
+}
+
+function embed() {
+  const q = new URLSearchParams({ alignLeft: 1, hideTitle: 1, transparentBackground: 1, dynamicHeight: 1, reason: chosen, lang, v: ver, q: QR[lang][chosen] || s.q });
+  const src = `https://tally.so/embed/${TALLY_ID}?${q}`;
+  if (frame) frame.remove();
+  frame = document.createElement('iframe');
+  frame.className = 'tally';
+  frame.title = s.q2;
+  frame.dataset.tallySrc = src;
+  $('slot').append(frame);
+  // Tally's official script fits the form height to its content.
+  if (window.Tally) return Tally.loadEmbeds();
+  const sc = document.createElement('script');
+  sc.src = 'https://tally.so/widgets/embed.js';
+  sc.onload = () => window.Tally?.loadEmbeds();
+  sc.onerror = () => { frame.src = src; };
+  document.head.append(sc);
+}
+
+// Tally tells the page when the form is sent: we show our own thank-you, in the right language.
+addEventListener('message', (e) => {
+  if (e.origin !== 'https://tally.so' || typeof e.data !== 'string' || !e.data.includes('Tally.FormSubmitted')) return;
+  thanks(false);
+});
+
+for (const [id, emoji] of REASONS) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'reason';
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `<span class="e" aria-hidden="true">${emoji}</span><span></span>`;
+  b.lastChild.textContent = s[id];
+  b.onclick = () => {
+    chosen = id;
+    $('reasons').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('bug').hidden = id !== 'broken';
+    if (!TALLY_ID) { thanks(true); if (id === 'broken') { $('thanks').after($('bug')); $('bug').hidden = false; } return; }
+    $('more').hidden = false;
+    embed();
+  };
+  $('reasons').append(b);
+}
+</script>
+</body>
+</html>
